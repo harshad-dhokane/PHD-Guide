@@ -39,17 +39,25 @@ export default function Navbar({ currentPage, setCurrentPage }) {
 
           {/* Mobile Menu Button */}
           <button
-            className="mobile-menu-button"
+            className={`mobile-menu-button ${mobileMenuOpen ? 'open' : ''}`}
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            type="button"
             aria-label="Toggle menu"
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-navigation"
           >
-            <span className={`hamburger ${mobileMenuOpen ? 'open' : ''}`}></span>
+            <span className="hamburger" aria-hidden="true">
+              <span className="hamburger-line"></span>
+              <span className="hamburger-line"></span>
+              <span className="hamburger-line"></span>
+            </span>
+            <span className="mobile-menu-label">{mobileMenuOpen ? 'Close' : 'Menu'}</span>
           </button>
         </div>
 
         {/* Mobile Menu */}
         {mobileMenuOpen && (
-          <div className="mobile-menu">
+          <div className="mobile-menu" id="mobile-navigation">
             {navItems.map((item) => (
               <button
                 key={item.id}
